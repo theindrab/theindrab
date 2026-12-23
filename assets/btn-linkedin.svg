@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 139 52" width="139" height="52" role="img" aria-label="Linkedin">
+<title>Linkedin</title>
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fceecb"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#997a15"/>
+  </linearGradient>
+  <linearGradient id="hair" x1="0" x2="1">
+    <stop offset="0" stop-color="#d4af37" stop-opacity="0"/><stop offset=".5" stop-color="#d4af37" stop-opacity=".7"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
+  </linearGradient>
+  
+</defs>
+<style>
+  
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect x=".75" y=".75" width="137.5" height="50.5" rx="25.25" fill="#050505" stroke="#d4af37" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M28.7 31V20.8H30.6V29.5H35.1V31H28.7ZM41.2 20.8V31H39.3V20.8H41.2ZM54.2 20.8V31H52.6L47.8 24.1H47.7V31H45.9V20.8H47.5L52.3 27.8H52.4V20.8H54.2ZM58.9 31V20.8H60.8V25.5H60.9L64.9 20.8H67.1L63.2 25.4L67.1 31H64.9L61.9 26.6L60.8 28V31H58.9ZM71.1 31V20.8H77.7V22.4H72.9V25.1H77.3V26.6H72.9V29.5H77.7V31H71.1ZM85.7 31H83.1V29.4H85.6Q86.7 29.4 87.4 29Q88.1 28.6 88.5 27.8Q88.8 27.1 88.8 25.9Q88.8 24.7 88.5 24Q88.1 23.2 87.4 22.8Q86.7 22.4 85.7 22.4H83.1V20.8H85.8Q87.3 20.8 88.4 21.4Q89.5 22 90.1 23.2Q90.6 24.3 90.6 25.9Q90.6 27.5 90.1 28.6Q89.5 29.8 88.4 30.4Q87.3 31 85.7 31ZM84.1 20.8V31H82.2V20.8H84.1ZM96.9 20.8V31H95.1V20.8H96.9ZM110 20.8V31H108.3L103.5 24.1H103.4V31H101.6V20.8H103.2L108 27.8H108.1V20.8H110Z" fill="#f3e5ab"/>
+</svg>
