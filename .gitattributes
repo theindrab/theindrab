@@ -1,0 +1,2 @@
+# Keep the repo card free of a misleading language label
+*.py linguist-detectable=false

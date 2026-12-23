@@ -1,8 +1,12 @@
-<a href="https://indrab.com"><img src="assets/banner.svg" width="100%" alt="Indra B. Your AI Partner. Systems and Strategy."></a>
+<a href="https://indrab.com">
+  <picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/theindrab/theindrab/main/assets/banner-mobile.svg">
+    <img src="assets/banner.svg" width="100%" alt="Indra B. Your AI Partner. Systems and Strategy.">
+  </picture>
+</a>
 
 <p align="center">
-  I'm <b>Indra B</b>, AI Partner to founders and leadership teams,<br>
-  working across AI systems and strategy.
+  I'm <b>Indra B</b>, AI Partner to founders and leadership teams, working across AI systems and strategy.
 </p>
 
 <p align="center">
@@ -13,4 +17,16 @@
 
 <br>
 
-<img src="assets/hot-agents.svg" width="100%" alt="Every agent I build proves one idea: HOT Agents. Harness: retries, timeouts, guardrails and state. Observability: a trace for every step. Tokenomics: cost per run, budget caps, caching and model routing.">
+<picture>
+  <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/theindrab/theindrab/main/assets/hot-agents-mobile.svg">
+  <img src="assets/hot-agents.svg" width="100%" alt="Every agent I build proves one idea: HOT Agents. Harness: retries, timeouts, guardrails and state. Observability: a trace for every step. Tokenomics: cost per run, budget caps, caching and model routing.">
+</picture>
+
+<br>
+
+<a href="https://github.com/theindrab/hot-kit">
+  <picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/theindrab/theindrab/main/assets/work-hot-kit-mobile.svg">
+    <img src="assets/work-hot-kit.svg" width="100%" alt="Work 01, HOT Kit: every agent step gets a safety harness, a trace and a price tag. Python, v0.1, MIT.">
+  </picture>
+</a>
