@@ -202,86 +202,8 @@ def banner(L=BANNER_DESKTOP):
 
 
 # ---------------------------------------------------------------------------
-# HOT Agents thesis card
+# Project cards
 # ---------------------------------------------------------------------------
-
-def hot_card():
-    W, H = 1200, 410
-    eyebrow = text_path("mono", "THE THESIS", 12.5, 64, 74, None, 3.4)
-    lead_size = 42
-    lead = "Every agent I build proves one idea:"
-    w_lead = text_width("serif", lead, lead_size, 500)
-    head = text_path("serif", lead, lead_size, 64, 128, 500)
-    hot = text_path("serif-it", "HOT Agents", lead_size, 64 + w_lead + 14, 128, 600)
-
-    cols = [
-        ("H", "Harness", ["Retries, timeouts,", "guardrails and state"]),
-        ("O", "Observability", ["A trace for", "every step"]),
-        ("T", "Tokenomics", ["Cost per run, budget caps,", "caching, model routing"]),
-    ]
-    col_w = (W - 128) / 3
-    parts = []
-    for i, (letter, word, lines) in enumerate(cols):
-        x = 64 + i * col_w
-        if i:
-            parts.append(f'<rect x="{x - 28:.0f}" y="190" width="1" height="150" fill="{GOLD}" fill-opacity=".22"/>')
-        parts.append(f'<path class="pulse p{i}" d="{text_path("cinzel", letter, 64, x, 252, 700)}" fill="url(#gold)"/>')
-        lx = x + text_width("cinzel", letter, 64, 700) + 16
-        parts.append(f'<path d="{text_path("serif", word, 36, lx, 246, 600)}" fill="#f2f2f2"/>')
-        for j, line in enumerate(lines):
-            parts.append(f'<path d="{text_path("sans", line, 21, x, 298 + j * 31, 400)}" fill="#9a9a9a"/>')
-
-    style = """
-  .pulse { animation: pulse 6s ease-in-out infinite; }
-  .p1 { animation-delay: 2s; }
-  .p2 { animation-delay: 4s; }
-  @keyframes pulse { 0%,100% { opacity: .7; } 15% { opacity: 1; filter: drop-shadow(0 0 10px rgba(212,175,55,.55)); } 35% { opacity: .7; } }"""
-    body = f"""{card(W, H)}
-<path d="{eyebrow}" fill="{GOLD}"/>
-<path d="{head}" fill="#f2f2f2"/>
-<path d="{hot}" fill="url(#gold)"/>
-{"".join(parts)}"""
-    return svg(W, H, "Every agent I build proves one idea: HOT Agents. Harness, Observability, Tokenomics.", body, style=style)
-
-
-HOT_COLS = [
-    ("H", "Harness", "Retries, timeouts, guardrails and state"),
-    ("O", "Observability", "A trace for every step"),
-    ("T", "Tokenomics", "Cost per run, budget caps, caching, model routing"),
-]
-PULSE = """
-  .pulse { animation: pulse 6s ease-in-out infinite; }
-  .p1 { animation-delay: 2s; }
-  .p2 { animation-delay: 4s; }
-  @keyframes pulse { 0%,100% { opacity: .7; } 15% { opacity: 1; filter: drop-shadow(0 0 10px rgba(212,175,55,.55)); } 35% { opacity: .7; } }"""
-
-
-def hot_card_mobile():
-    """The thesis card stacked into rows, readable on a phone."""
-    W, x = 600, 40
-    parts = [
-        f'<path d="{text_path("mono", "THE THESIS", 13, x, 64, None, 3.4)}" fill="{GOLD}"/>',
-        f'<path d="{text_path("serif", "Every agent I build", 42, x, 118, 500)}" fill="#f2f2f2"/>',
-    ]
-    w = text_width("serif", "proves one idea:", 42, 500)
-    parts.append(f'<path d="{text_path("serif", "proves one idea:", 42, x, 166, 500)}" fill="#f2f2f2"/>')
-    parts.append(f'<path d="{text_path("serif-it", "HOT Agents", 42, x + w + 12, 166, 600)}" fill="url(#gold)"/>')
-    y = 250
-    for i, (letter, word, detail) in enumerate(HOT_COLS):
-        if i:
-            parts.append(f'<rect x="{x}" y="{y - 62}" width="{W - 2 * x}" height="1" fill="{GOLD}" fill-opacity=".2"/>')
-        parts.append(f'<path class="pulse p{i}" d="{text_path("cinzel", letter, 54, x, y, 700)}" fill="url(#gold)"/>')
-        lx = x + text_width("cinzel", letter, 54, 700) + 14
-        parts.append(f'<path d="{text_path("serif", word, 36, lx, y - 4, 600)}" fill="#f2f2f2"/>')
-        size = 21
-        while text_width("sans", detail, size, 400) > W - 2 * x and size > 16:
-            size -= 0.5
-        parts.append(f'<path d="{text_path("sans", detail, size, x, y + 38, 400)}" fill="#9a9a9a"/>')
-        y += 120
-    H = y - 120 + 80
-    return svg(W, H, "Every agent I build proves one idea: HOT Agents. Harness, Observability, Tokenomics.",
-               card(W, H) + "\n" + "\n".join(parts), style=PULSE)
-
 
 def work_card(number, name, pitch, meta, mobile=False):
     """A project card for the Work section. The whole image links to the repo."""
@@ -349,19 +271,11 @@ def button(label, primary=False):
     return svg(w, h, label.title(), body, defs, style)
 
 
-HOT_KIT_PITCH = "Every agent step gets a safety harness, a trace and a price tag."
-HOT_KIT_META = "PYTHON  ·  V0.1  ·  CI  ·  MIT"
-
-
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     files = {
         "banner.svg": banner(),
         "banner-mobile.svg": banner(BANNER_MOBILE),
-        "hot-agents.svg": hot_card(),
-        "hot-agents-mobile.svg": hot_card_mobile(),
-        "work-hot-kit.svg": work_card("01", "HOT Kit", HOT_KIT_PITCH, HOT_KIT_META),
-        "work-hot-kit-mobile.svg": work_card("01", "HOT Kit", HOT_KIT_PITCH, HOT_KIT_META, mobile=True),
         "btn-book.svg": button("BOOK 30 MIN", primary=True),
         "btn-site.svg": button("INDRAB.COM"),
         "btn-linkedin.svg": button("LINKEDIN"),
